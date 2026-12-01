@@ -20,9 +20,14 @@
     <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><use href="#paw"/></svg>
     <h1>Scoop Map</h1>
   </div>
+  <div class="top-actions">
+  <button id="dogsBtn" class="pill" aria-label="Dogs">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><use href="#paw"/></svg>Dogs<span id="dogsDot" class="dot" hidden></span>
+  </button>
   <button id="areaMenuBtn" class="icon-btn" aria-label="Area settings">
     <svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>
   </button>
+  </div>
 </header>
 
 <nav id="areas" class="areas" aria-label="Areas"></nav>
@@ -51,6 +56,7 @@
 </main>
 
 <footer class="bar">
+  <div id="whoRow" class="who" hidden></div>
   <div class="tally"><strong id="countNum">0</strong> <span id="countLbl">to pick up</span><small id="weekLbl"></small></div>
   <div class="actions">
     <button id="locateBtn" class="btn ghost" hidden>
@@ -66,10 +72,54 @@
 
 <div id="toast" class="toast" role="status" hidden><span id="toastMsg"></span><button id="toastUndo">Undo</button></div>
 
+<section id="dogsView" class="dogs-view" hidden aria-label="Dogs">
+  <header class="top">
+    <div class="brand">
+      <button id="dogsBack" class="icon-btn" aria-label="Back to map">
+        <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <h1>Dogs</h1>
+    </div>
+    <button id="exportBtn" class="pill">Export log</button>
+  </header>
+  <div class="dogs-body">
+    <div id="alerts" class="alerts"></div>
+    <div id="dogList" class="dog-list"></div>
+    <button id="addDogBtn" class="btn wide">+ Add a dog</button>
+    <p class="fine">Reminders show here, and as a dot on the Dogs button, whenever you open the app. On a home-screen install the app icon also shows how many spots are waiting.</p>
+  </div>
+</section>
+
+<dialog id="dogDlg" class="sheet">
+  <form id="dogForm" method="dialog">
+    <h2 id="dogDlgTitle">Add a dog</h2>
+    <label for="dogName">Name</label>
+    <input id="dogName" type="text" required maxlength="20" placeholder="Biscuit" autocomplete="off">
+    <span class="lbl">Colour</span>
+    <div id="swatches" class="swatches"></div>
+    <div class="row">
+      <button type="button" id="dogDelete" class="btn danger">Remove dog</button>
+      <button type="submit" class="btn primary">Save</button>
+    </div>
+    <button type="button" id="dogCancel" class="btn ghost wide">Cancel</button>
+  </form>
+</dialog>
+
 <dialog id="spotDlg" class="sheet">
   <form method="dialog">
     <h2 id="spotTitle">Spot</h2>
     <p id="spotMeta" class="meta"></p>
+    <div id="dogPickRow">
+      <span class="lbl">Which dog?</span>
+      <div id="dogPick" class="chips"></div>
+    </div>
+    <label for="spotWhen">When</label>
+    <input id="spotWhen" type="datetime-local">
+    <span class="lbl">Consistency <small>(optional, 1–7 vet scale)</small></span>
+    <div id="scoreRow" class="score-row" role="group" aria-label="Consistency score"></div>
+    <p id="scoreLbl" class="meta"></p>
+    <span class="lbl">Anything unusual?</span>
+    <div id="flagRow" class="chips"></div>
     <label for="spotNote">Note</label>
     <input id="spotNote" type="text" placeholder="e.g. by the fence, under the oak" autocomplete="off">
     <a id="spotDirections" class="link" target="_blank" rel="noopener" hidden>Open in maps for directions</a>

@@ -6,6 +6,9 @@ A small phone web app for marking where your dog went, then picking it all up la
 - **Map areas.** Use satellite or street maps for parks, trails or big lots. Tap the map, or press **Pin my spot** to drop a marker where you're standing. Each spot shows its distance from you and a link for directions.
 - **Pick up mode.** Tap a 💩 and it's cleared, with Undo. The counter shows what's left.
 - Number badges turn red after 2 days. Each spot can have a note, and picked-up history can be shown faded. You can have several areas (back yard, front yard, dog park).
+- **Dogs.** Add each dog with a colour. Choose "Who went?" before marking (the 💩 badge gets that dog's colour), or tap **Log one now** to record one with no location. Each dog's card shows time since the last one, today's count, daily average, a time-of-day chart, usual times and recent entries.
+- **Health notes.** Each entry can have a consistency score on the vets' 1–7 scale (2 is ideal), flags (blood, mucus, worms, foreign object, odd colour, straining), a note and an editable time. **Export log** creates a CSV you can share with your vet.
+- **Reminders.** These appear in the app, with a dot on the Dogs button: a dog going longer than usual, repeated loose stools, flagged health signs and spots waiting over 2 days. On a home-screen install, the app icon shows how many spots are waiting. Push notifications while the app is closed would need a small server, which isn't built yet.
 - Works offline once loaded and can be installed to the home screen. All data stays on the phone in browser storage. There is no account and no server.
 
 ## Run it
