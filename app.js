@@ -45,9 +45,7 @@
   }
   function buzz() { try { navigator.vibrate && navigator.vibrate(12); } catch (e) { /* ignore */ } }
   function pinSvg(label) {
-    return `<svg viewBox="0 0 34 42" aria-hidden="true"><rect x="15.5" y="18" width="3" height="24" rx="1.5" fill="#3b2f25"/>`
-      + `<path class="head" d="M17 1C8.7 1 2 7.4 2 15.3c0 4.3 2 8.2 5.2 10.8L17 33l9.8-6.9C30 23.5 32 19.6 32 15.3 32 7.4 25.3 1 17 1z"/>`
-      + `<text x="17" y="20">${label}</text></svg>`;
+    return `<span class="poo" aria-hidden="true">\u{1F4A9}</span><span class="badge">${label}</span>`;
   }
   function pinClass(s) {
     if (s.picked) return 'pin done';
@@ -110,7 +108,7 @@
     const h = $('hint');
     const n = active(a).length;
     if (mode === 'pick') {
-      h.textContent = n ? 'Tap a flag once it’s picked up.' : 'All clear here. Nice work.';
+      h.textContent = n ? 'Tap a 💩 once it’s picked up.' : 'All clear here. Nice work.';
     } else if (a.type === 'photo' && !a.image && !spotsIn(a).length) {
       h.innerHTML = '';
       const t = document.createElement('span');
@@ -118,7 +116,7 @@
       const b = document.createElement('b'); b.textContent = '••• settings';
       h.append(t, b, document.createTextNode('.'));
     } else if (!n) {
-      h.textContent = a.type === 'map' ? 'Tap the map, or pin where you’re standing.' : 'Tap where you saw it to drop a flag.';
+      h.textContent = a.type === 'map' ? 'Tap the map, or pin where you’re standing.' : 'Tap where you saw it to mark it.';
     } else {
       h.textContent = '';
     }
@@ -248,7 +246,7 @@
     const list = active(a);
     const shown = spotsIn(a).filter(s => !s.picked || state.showPicked);
     shown.forEach(s => {
-      const icon = L.divIcon({ className: 'pin-icon', html: `<div class="${pinClass(s)}">${pinSvg(labelFor(s, list))}</div>`, iconSize: [34, 42], iconAnchor: [17, 42] });
+      const icon = L.divIcon({ className: 'pin-icon', html: `<div class="${pinClass(s)}">${pinSvg(labelFor(s, list))}</div>`, iconSize: [44, 44], iconAnchor: [22, 22] });
       const m = L.marker([s.lat, s.lng], { icon, zIndexOffset: s.picked ? -100 : 0, keyboard: true, title: `Spot ${labelFor(s, list)}` });
       m.on('click', () => onPinTap(s));
       m.addTo(layer); markers.set(s.id, m);

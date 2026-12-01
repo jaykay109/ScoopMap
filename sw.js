@@ -1,5 +1,5 @@
 // Offline support: cache the app shell; map tiles always come from the network.
-const CACHE = 'scoopmap-v1';
+const CACHE = 'scoopmap-v2';
 const SHELL = ['./', 'index.html', 'styles.css', 'app.js', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png',
   'vendor/leaflet/leaflet.css', 'vendor/leaflet/leaflet.js'];
 self.addEventListener('install', e => {

@@ -50,12 +50,12 @@ h1{font-size:22px;letter-spacing:-.02em;margin:0;font-weight:800}
 .hint button{pointer-events:auto}
 
 /* pins: a little flag on a stake, number on it */
-.pin{position:absolute;width:34px;height:42px;margin:-42px 0 0 -17px;border:0;background:none;padding:0;filter:drop-shadow(0 1px 1px rgba(0,0,0,.45));touch-action:manipulation}
-.pin svg{width:34px;height:42px;display:block}
-.pin .head{fill:var(--c,var(--fresh))}
-.pin text{font:800 13px system-ui,sans-serif;fill:#fff;text-anchor:middle}
+.pin{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border:0;background:none;padding:0;touch-action:manipulation;display:grid;place-items:center}
+.pin .poo{font-size:32px;line-height:1;filter:drop-shadow(0 2px 1px rgba(0,0,0,.45));font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+.pin .badge{position:absolute;top:-2px;right:-4px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--c,var(--fresh));color:#fff;border:2px solid #fff;font:800 11px/16px system-ui,sans-serif;text-align:center;box-shadow:0 1px 2px rgba(0,0,0,.4)}
 .pin.old{--c:var(--old)}
-.pin.done{--c:var(--done);opacity:.55}
+.pin.done{--c:var(--done);opacity:.6}
+.pin.done .poo{filter:grayscale(1)}
 .pin.new{animation:drop .35s cubic-bezier(.3,1.6,.6,1)}
 @keyframes drop{from{transform:translateY(-14px) scale(.6);opacity:0}}
 @media (prefers-reduced-motion:reduce){.pin.new{animation:none}}
